@@ -6,6 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import org.springframework.context.annotation.Profile;
 import ru.Maria.Nau_Java.console.commandProcessor;
 
 @Configuration
@@ -15,6 +16,7 @@ public class consoleConfig {
     private commandProcessor commandProcessor;
 
     @Bean
+    @Profile("!test")
     public CommandLineRunner commandScanner() {
         return args -> {
             try (Scanner scanner = new Scanner(System.in)) {

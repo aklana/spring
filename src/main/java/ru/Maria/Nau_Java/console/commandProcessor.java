@@ -36,7 +36,7 @@ public class commandProcessor {
                 Contact contact = contactService.findById(id);
 
                 if (contact != null) {
-                    System.out.println("Контакт: " + contact.getName() + " " + contact.getPhoneNumber());
+                    //    System.out.println("Контакт: " + contact.getName() + " " + contact.getPhoneNumber());
                 } else {
                     System.out.println("Контакт не найден");
                 }
