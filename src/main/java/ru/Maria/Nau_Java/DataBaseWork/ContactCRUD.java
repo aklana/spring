@@ -24,10 +24,10 @@ public class ContactCRUD implements CRUD<Contact, Integer> {
     @Override
     public Contact read(Integer id) {
         for (Contact contact : contactContainer) {
-            if (contact.getId() == id) {
+            //if (contact.getId() == id) {
                 return contact;
             }
-        }
+
         return null;
     }
 
@@ -45,10 +45,10 @@ public class ContactCRUD implements CRUD<Contact, Integer> {
     @Override
     public void delete(Integer id) {
         for (int i = 0; i < contactContainer.size(); i++) {
-            if (contactContainer.get(i).getId() == id) {
-                contactContainer.remove(i);
+            //if (contactContainer.get(i).getId() == id) {
+              //  contactContainer.remove(i);
                 return;
-            }
+
         }
     }
 }

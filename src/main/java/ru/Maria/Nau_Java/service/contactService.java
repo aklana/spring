@@ -28,9 +28,9 @@ public class contactService implements service{
     @Override
     public void createContact(int id, String name, String phone) {
         Contact newContact = new Contact();
-        newContact.setId(id);
-        newContact.setName(name);
-        newContact.setPhoneNumber(phone);
+        //newContact.setId(id);
+        //newContact.setName(name);
+        //newContact.setPhoneNumber(phone);
         contactCRUD.create(newContact);
     }
 
@@ -47,9 +47,9 @@ public class contactService implements service{
     @Override
     public void updatePhone(int id, String name, String phone) {
         Contact contact = new Contact();
-        contact.setId(id);
-        contact.setName(name);
-        contact.setPhoneNumber(phone);
+        //contact.setId(id);
+        //contact.setName(name);
+        //contact.setPhoneNumber(phone);
         contactCRUD.update(contact);
     }
 }
