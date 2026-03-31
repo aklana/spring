@@ -2,21 +2,21 @@ package ru.Maria.Nau_Java.service;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import ru.Maria.Nau_Java.DataBaseWork.CRUD;
 import ru.Maria.Nau_Java.entity.Contact;
 import ru.Maria.Nau_Java.DataBaseWork.ContactCRUD;
 import ru.Maria.Nau_Java.configuration.AppConfig;
 
-@Service
-public class contactService implements service{
+@org.springframework.stereotype.Service
+public class ContactService implements Service {
 
-    private final ContactCRUD contactCRUD;
+    private final CRUD<Contact, Integer> contactCRUD;
     private final AppConfig appConfig;
 
     @Autowired
-    public contactService(ContactCRUD _contactCRUD, AppConfig _appConfig) {
-        this.contactCRUD = _contactCRUD;
-        this.appConfig = _appConfig;
+    public ContactService(ContactCRUD contactCRUD, AppConfig appConfig) {
+        this.contactCRUD = contactCRUD;
+        this.appConfig = appConfig;
     }
 
     @PostConstruct
@@ -27,10 +27,7 @@ public class contactService implements service{
 
     @Override
     public void createContact(int id, String name, String phone) {
-        Contact newContact = new Contact();
-        newContact.setId(id);
-        newContact.setName(name);
-        newContact.setPhoneNumber(phone);
+        Contact newContact = new Contact(id, name, phone);
         contactCRUD.create(newContact);
     }
 
@@ -40,16 +37,24 @@ public class contactService implements service{
     }
 
     @Override
-    public void deleteById(int id) {
+    public boolean deleteById(int id) {
+        Contact contact = contactCRUD.read(id);
+
+        if (contact == null) {
+            return false;
+        }
         contactCRUD.delete(id);
+        return true;
     }
 
     @Override
-    public void updatePhone(int id, String name, String phone) {
-        Contact contact = new Contact();
-        contact.setId(id);
-        contact.setName(name);
+    public boolean updatePhone(int id, String phone) {
+        Contact contact = contactCRUD.read(id);
+        if (contact == null) {
+            return false;
+        }
         contact.setPhoneNumber(phone);
         contactCRUD.update(contact);
+        return true;
     }
 }

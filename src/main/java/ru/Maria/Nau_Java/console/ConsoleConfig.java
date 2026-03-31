@@ -1,18 +1,17 @@
 package ru.Maria.Nau_Java.console;
 import java.util.Scanner;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import ru.Maria.Nau_Java.console.commandProcessor;
-
 @Configuration
-public class consoleConfig {
+public class ConsoleConfig {
+    private final CommandProcessor commandProcessor;
 
-    @Autowired
-    private commandProcessor commandProcessor;
+    public ConsoleConfig(CommandProcessor commandProcessor) {
+        this.commandProcessor = commandProcessor;
+    }
 
     @Bean
     public CommandLineRunner commandScanner() {

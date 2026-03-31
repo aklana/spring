@@ -6,6 +6,12 @@ public class Contact {
     private String name;
     private String phoneNumber;
 
+    public Contact(int id, String name, String phoneNumber) {
+        this.id = id;
+        this.name = name;
+        this.phoneNumber = phoneNumber;
+    }
+
 
     public int  getId() {
         return id;

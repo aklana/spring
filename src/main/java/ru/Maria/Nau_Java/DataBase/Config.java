@@ -14,7 +14,6 @@ import ru.Maria.Nau_Java.entity.Contact;
 public class Config {
 
     @Bean
-    @Scope(value = BeanDefinition.SCOPE_SINGLETON)
     public List<Contact> contactContainer() {
         return new ArrayList<>();
     }
