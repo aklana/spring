@@ -1,5 +1,6 @@
 package ru.Maria.Nau_Java.service;
 
+import jakarta.transaction.Transactional;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -21,21 +22,19 @@ public class ContactPhoneServiceImpl implements ContactPhoneService {
     private final PhoneRepository phoneRepository;
     private final UserRepository userRepository;
     private final GroupRepository GroupRepository;
-    private final PlatformTransactionManager transactionManager;
 
     public ContactPhoneServiceImpl(ContactRepository contactRepository,
                                    PhoneRepository phoneRepository,
                                    UserRepository userRepository,
-                                   GroupRepository GroupRepository,
-                                   PlatformTransactionManager transactionManager) {
+                                   GroupRepository GroupRepository) {
         this.contactRepository = contactRepository;
         this.phoneRepository = phoneRepository;
         this.userRepository = userRepository;
         this.GroupRepository = GroupRepository;
-        this.transactionManager = transactionManager;
     }
 
     @Override
+    @Transactional
     public void createContactWithPhone(String firstName,
                                        String lastName,
                                        String phoneNumber,
@@ -44,44 +43,32 @@ public class ContactPhoneServiceImpl implements ContactPhoneService {
                                        Long userId,
                                        Long groupId) {
 
-        TransactionStatus status =
-                transactionManager.getTransaction(new DefaultTransactionDefinition());
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        try {
-            User user = userRepository.findById(userId)
-                    .orElseThrow(() -> new RuntimeException("User not found"));
+        Group group = GroupRepository.findById(groupId)
+                .orElseThrow(() -> new RuntimeException("Group not found"));
 
-            Group group = GroupRepository.findById(groupId)
-                    .orElseThrow(() -> new RuntimeException("Group not found"));
-
-            Contact contact = new Contact();
-            contact.setFirstName(firstName);
-            contact.setLastName(lastName);
-            contact.setUser(user);
-            contact.setGroup(group);
-
-            Contact savedContact = contactRepository.save(contact);
-
-            if (phoneNumber == null) {
-                throw new RuntimeException("Phone number cannot be null");
-            }
-
-            Phone phone = new Phone();
-            phone.setNumber(phoneNumber);
-            phone.setType(phoneType);
-            phone.setIsPrimary(isPrimary);
-            phone.setContact(savedContact);
-
-            phoneRepository.save(phone);
-
-            transactionManager.commit(status);
-        } catch (DataAccessException ex) {
-            transactionManager.rollback(status);
-            throw ex;
+        if (phoneNumber == null) {
+            throw new RuntimeException("Phone number cannot be null");
         }
-        catch (RuntimeException ex) {
-            transactionManager.rollback(status);
-            throw ex;
-        }
+
+        Contact contact = new Contact();
+        contact.setFirstName(firstName);
+        contact.setLastName(lastName);
+        contact.setUser(user);
+        contact.setGroup(group);
+
+        Contact savedContact = contactRepository.save(contact);
+
+
+        Phone phone = new Phone();
+        phone.setNumber(phoneNumber);
+        phone.setType(phoneType);
+        phone.setIsPrimary(isPrimary);
+        phone.setContact(savedContact);
+
+        phoneRepository.save(phone);
+
     }
 }
